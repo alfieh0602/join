@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Join server</title>
+<body style="font-family:sans-serif;text-align:center;padding:3em 1em">
+<a id="j" style="font-size:1.5em">Open Roblox</a>
+<script>
+const q = new URLSearchParams(location.search);
+const p = q.get("placeId"), g = q.get("gameInstanceId");
+const link = document.getElementById("j");
+if (/^\d+$/.test(p) && /^[0-9a-f-]{36}$/i.test(g)) {
+  link.href = `roblox://experiences/start?placeId=${p}&gameInstanceId=${g}`;
+  location.href = link.href;
+} else {
+  link.textContent = "This link has no server in it. Use the link from Discord.";
+}
+</script>
+</body>
+</html>
